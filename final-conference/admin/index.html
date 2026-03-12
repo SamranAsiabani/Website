@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Content Manager</title>
+
+  <!-- Netlify Identity (لاگین) -->
+  <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+
+  <!-- Decap CMS (جایگزین رسمی Netlify CMS) - CDN اصلی -->
+  <script src="https://cdn.jsdelivr.net/npm/decap-cms@^3.0.0/dist/decap-cms.js"></script>
+  <!-- Fallback: اگر CDN اول لود نشد، از unpkg بگیر -->
+  <script>
+    if (!window.CMS) {
+      var s = document.createElement('script');
+      s.src = 'https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js';
+      document.head.appendChild(s);
+    }
+  </script>
+</head>
+<body>
+  <script>
+    // بعد از لاگین، برگرد به /admin/
+    if (window.netlifyIdentity) {
+      window.netlifyIdentity.on('init', user => {
+        if (!user) {
+          window.netlifyIdentity.on('login', () => location.href = '/admin/');
+        }
+      });
+    }
+    // Decap CMS به‌طور پیش‌فرض /admin/config.yml را لود می‌کند
+    // فقط اگر لازم بود می‌توانی بعداً CMS.init({...}) اضافه کنی
+  </script>
+</body>
+</html>

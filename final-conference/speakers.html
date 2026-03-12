@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Speakers – Anthropogenic Landscapes</title>
+  <link rel="stylesheet" href="css/style.css">
+  <meta name="description" content="Keynote and speaker information for the Anthropogenic Landscapes workshop.">
+</head>
+<body>
+
+  <!-- Hero -->
+  <section class="page-hero hero-bg" style="background-image: url('assets/headers/header-speakers.jpg');">
+    <div class="hero-mini">
+      <img src="assets/custom_logo.svg" alt="Anthropogenic landscapes logo" class="header-logo">
+      <h1><span>Dynamic Interplay In</span> <span>The Iranian Highlands</span></h1>
+      <div class="hero-subtitle">In Searching For Anthropogenic Landscapes</div>
+      <p class="date">16–18&nbsp;December&nbsp;2025</p>
+      <span class="type-label">Online Conference</span>
+    </div>
+  </section>
+
+  <!-- Nav -->
+  <nav class="main-nav">
+    <div class="nav-container">
+      <div class="nav-brand">Anthropogenic Landscapes</div>
+      <nav>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li class="dropdown">
+            <a href="#">Conference <span class="caret">▼</span></a>
+            <ul class="dropdown-menu">
+              <li><a href="cfp.html">Call for Papers</a></li>
+              <li><a href="programme.html">Programme</a></li>
+              <li><a href="speakers.html" class="active">Speakers</a></li>
+              <li><a href="abstracts.html">Abstracts</a></li>
+              <li><a href="register.html">Register</a></li>
+            </ul>
+          </li>
+          <li><a href="instructions.html">Instructions</a></li>
+          <li><a href="faq.html">Code of Conduct &amp; FAQ</a></li>
+        </ul>
+      </nav>
+      <div class="lang-toggle">
+        <a href="fa/speakers.html" hreflang="fa" title="فارسی">فارسی</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Content -->
+  <div class="container">
+    <header class="page-heading">
+      <h2 class="kicker">Speakers</h2>
+    </header>
+
+    <section id="keynoteSection" class="speakers-section">
+      <h2>Keynote</h2>
+      <div id="keynote-grid" class="cards"></div>
+      <p class="section-placeholder">Keynote speakers will be announced soon.</p>
+    </section>
+
+    <section id="contribSection" class="speakers-section">
+      <h2>Contributed</h2>
+      <div id="contrib-grid" class="cards"></div>
+      <p class="section-placeholder">Contributed speakers will appear here after abstract selection.</p>
+    </section>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="cfp.html">Call for Papers</a>
+      <a href="programme.html">Programme</a>
+      <a href="speakers.html" class="active">Speakers</a>
+      <a href="abstracts.html">Abstracts</a>
+      <a href="register.html">Register</a>
+      <a href="instructions.html">Instructions</a>
+      <a href="faq.html">Code of Conduct & FAQ</a>
+    </div>
+    <div class="institution-logos">
+      <img src="assets/logo.png" alt="SPP Iranian Highlands logo" class="footer-logo">
+      <img src="assets/custom_logo.svg" alt="Anthropogenic Landscapes conference logo">
+      <img src="assets/rub.png" alt="Ruhr University Bochum logo">
+      <img src="assets/bergbau.svg" alt="Deutsches Bergbau-Museum logo">
+    </div>
+  </footer>
+
+  <script src="js/site-settings.js"></script>
+
+  <script>
+  (function(){
+    var keynoteGrid = document.getElementById('keynote-grid');
+    var contribGrid  = document.getElementById('contrib-grid');
+    var secKey = document.getElementById('keynoteSection');
+    var secCon = document.getElementById('contribSection');
+    if (!keynoteGrid || !contribGrid) return;
+
+    var dataURL = 'assets/data/speakers.json';
+    var placeholderImg = 'placeholder_light_gray_block.png';
+
+    function firstAuthorName(s){
+      if(!s) return '';
+      var str = String(s).trim();
+      var cut = str.split(/[,،]/)[0].trim();
+      cut = cut.split(/\s+(?:&|and|und|ve|et)\s+/i)[0].trim();
+      return cut || str;
+    }
+
+    function initialsFromName(str){
+      var name = firstAuthorName(str);
+      var parts = name.split(/\s+/).filter(Boolean);
+      if(!parts.length) return '';
+      var a = (parts[0]||'')[0] || '';
+      var b = parts.length>1 ? (parts[parts.length-1]||'')[0] : ((parts[0]||'')[1]||'');
+      return (a+b).toUpperCase();
+    }
+
+    function fixImg(src){
+      if (!src) return placeholderImg;
+      src = String(src).trim();
+      if (/^https?:\/\//i.test(src) || src.startsWith('/')) return src;
+      if (src.startsWith('assets/')) return src;
+      return src;
+    }
+
+    function escHTML(s){ return String(s).replace(/[&<>]/g, function(c){return ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]);}); }
+    function escAttr(s){ return String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;'); }
+
+    function cardHTML(sp){
+      var isKey = String(sp.role||'').toLowerCase() === 'keynote';
+      var badge = '<span class="badge ' + (isKey ? 'badge--keynote' : 'badge--contrib') + '">' + (isKey ? 'Keynote' : 'Contributed') + '</span>';
+
+      var imgHTML = sp.photo
+        ? '<img src="'+escAttr(fixImg(sp.photo))+'" alt="'+escAttr(firstAuthorName(sp.name)||'Speaker')+'" loading="lazy">'
+        : '<div class="speaker-avatar">'+initialsFromName(sp.name)+'</div>';
+
+      var presenter = firstAuthorName(sp.name || '');
+      var nameHTML = sp.url
+        ? '<a class="ext" href="'+escAttr(sp.url)+'" target="_blank" rel="noopener">'+escHTML(presenter||'TBA')+'</a>'
+        : escHTML(presenter || 'TBA');
+
+      var aff  = sp.affiliation ? '<div class="speaker-affil" dir="auto">'+escHTML(sp.affiliation)+'</div>' : '';
+
+      var talkText = (sp.title || '').replace(/\s+/g,' ').trim();
+var talk = talkText
+  ? '<p class="speaker-talk" dir="auto">' +
+      '<span class="talk-tooltip" title="'+escAttr(talkText)+'">' +
+        escHTML(talkText) +
+      '</span>' +
+    '</p>'
+  : '';
+
+
+      var pdfLink = sp.slug
+        ? '<div class="abstract-cta"><a class="btn btn-cta btn-xs" href="assets/abstracts/'+escAttr(sp.slug)+'.pdf" target="_blank" rel="noopener">Download abstract (PDF)</a></div>'
+        : '';
+
+      return ''
+        + '<article class="card speaker-card">'
+        +   '<div class="card-image">'+imgHTML+'</div>'
+        +   '<div class="card-body speaker-content">'
+        +     badge
+        +     '<h3 class="name">'+nameHTML+'</h3>'
+        +     aff + talk
+        +     pdfLink
+        +   '</div>'
+        + '</article>';
+    }
+
+    fetch(dataURL, { cache: 'no-store' })
+      .then(function(r){ return r.ok ? r.json() : null; })
+      .then(function(data){
+        if (!data) return;
+        var items = Array.isArray(data) ? data : (data.items || []);
+
+        items = items
+          .filter(function(x){ return x && x.show !== false; })
+          .map(function(x){
+            return {
+              name: x.name || '',
+              affiliation: x.affiliation || '',
+              photo: x.photo || '',
+              url: x.url || '',
+              role: (x.role || '').trim(),
+              title: x.title || x.talk || '',
+              order: (typeof x.order === 'number') ? x.order : 9999,
+              slug: x.slug || ''
+            };
+          })
+          .sort(function(a,b){ return (a.order - b.order) || String(a.name).localeCompare(b.name); });
+
+        var keynote = items.filter(function(s){ return String(s.role).toLowerCase() === 'keynote'; });
+        var contrib = items.filter(function(s){ return String(s.role).toLowerCase() !== 'keynote'; });
+
+        keynoteGrid.innerHTML = keynote.map(cardHTML).join('');
+        contribGrid.innerHTML  = contrib.map(cardHTML).join('');
+
+        var phK = secKey.querySelector('.section-placeholder');
+        var phC = secCon.querySelector('.section-placeholder');
+        if (phK) phK.style.display = keynote.length ? 'none' : 'block';
+        if (phC) phC.style.display = contrib.length ? 'none'  : 'block';
+      })
+      .catch(function(e){ console.warn('Speakers load error:', e); });
+  })();
+  </script>
+
+  <script src="js/footer-logos.js"></script>
+</body>
+</html>

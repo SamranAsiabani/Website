@@ -1,0 +1,40 @@
+{
+  "items": [
+    {
+      "order": 2,
+      "src": "/assets/logo.png",
+      "alt": "The Iranian Highlands",
+      "href": "https://iranhighlands.com/"
+    },
+    {
+      "order": 3,
+      "src": "/assets/conference-logo-footer.png",
+      "alt": "Anthropogenic Landscapes Conference",
+      "href": "https://ecal-workshop.iranhighlands.com/"
+    },
+    {
+      "order": 4,
+      "src": "/assets/rub.png",
+      "alt": "Ruhr University Bochum (RUB)",
+      "href": "https://www.ruhr-uni-bochum.de"
+    },
+    {
+      "order": 6,
+      "src": "/assets/bergbau.png",
+      "alt": "Deutsches Bergbau-Museum Bochum",
+      "href": "https://www.bergbaumuseum.de"
+    },
+    {
+      "order": 1,
+      "src": "/assets/DFG.png",
+      "alt": "Deutsche Forschungsgemeinschaft (DFG)",
+      "href": "https://www.dfg.de"
+    },
+    {
+      "order": 5,
+      "src": "/assets/Marburg.png",
+      "alt": "Universität Marburg",
+      "href": "https://www.uni-marburg.de"
+    }
+  ]
+}

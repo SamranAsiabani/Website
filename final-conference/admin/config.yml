@@ -1,0 +1,130 @@
+backend:
+  name: git-gateway
+  branch: main
+
+local_backend: true
+
+media_folder: "assets/uploads"
+public_folder: "/assets/uploads"
+
+# انتشار یک‌مرحله‌ای
+publish_mode: simple
+
+collections:
+  # ===================== Site settings (logos, socials, footer) =====================
+  - name: "site"
+    label: "Writing in Site Settings"
+    files:
+      - name: "settings"
+        label: "Site Settings"
+        file: "assets/site-settings.json"
+        editor:
+          preview: false
+        fields:
+          - { label: "Site Title", name: "title", widget: "string", required: false }
+          - label: "Logos"
+            name: "logos"
+            widget: "object"
+            required: false
+            fields:
+              - { label: "Header Logo", name: "header_logo", widget: "image", required: false }
+              - { label: "Footer Logo (primary)", name: "footer_primary", widget: "image", required: false }
+              - label: "Footer Logos (extra)"
+                name: "footer_extra"
+                widget: "list"
+                required: false
+                fields:
+                  - { label: "Logo", name: "src", widget: "image" }
+                  - { label: "Alt", name: "alt", widget: "string", required: false }
+          - label: "Socials"
+            name: "socials"
+            widget: "object"
+            required: false
+            fields:
+              - { label: "Twitter/X", name: "twitter", widget: "string", required: false }
+              - { label: "YouTube", name: "youtube", widget: "string", required: false }
+              - { label: "Email", name: "email", widget: "string", required: false }
+          - { label: "Copyright", name: "copyright", widget: "string", required: false }
+
+  # ===================== Header images per page =====================
+  - name: "headers"
+    label: "Header Images"
+    files:
+      - name: "headers"
+        label: "Headers JSON"
+        file: "assets/headers.json"
+        editor:
+          preview: false
+        fields:
+          - { label: "Home", name: "hero_home", widget: "image", required: false }
+          - { label: "Programme", name: "hero_programme", widget: "image", required: false }
+          - { label: "Speakers", name: "hero_speakers", widget: "image", required: false }
+          - { label: "Abstracts (EN)", name: "hero_abstracts", widget: "image", required: false }
+          - { label: "Abstracts (FA)", name: "hero_abstracts_fa", widget: "image", required: false }
+          - { label: "Instructions", name: "hero_instructions", widget: "image", required: false }
+          - { label: "FAQ", name: "hero_faq", widget: "image", required: false }
+
+  # ===================== English pages (raw HTML) =====================
+  - name: "pages"
+    label: "Pages (EN)"
+    files:
+      - { name: "home",         label: "Home",        file: "index.html",            editor: { preview: false }, fields: [ {label: "Content", name: "body", widget: "raw"} ] }
+      - { name: "cfp",          label: "Call for Papers", file: "cfp.html",          editor: { preview: false }, fields: [ {label: "Content", name: "body", widget: "raw"} ] }
+      - { name: "programme",    label: "Programme",   file: "programme.html",        editor: { preview: false }, fields: [ {label: "Content", name: "body", widget: "raw"} ] }
+      - { name: "speakers",     label: "Speakers",    file: "speakers.html",         editor: { preview: false }, fields: [ {label: "Content", name: "body", widget: "raw"} ] }
+      - { name: "abstracts",    label: "Abstracts",   file: "abstracts.html",        editor: { preview: false }, fields: [ {label: "Content", name: "body", widget: "raw"} ] }
+      - { name: "instructions", label: "Instructions", file: "instructions.html",    editor: { preview: false }, fields: [ {label: "Content", name: "body", widget: "raw"} ] }
+      - { name: "faq",          label: "Code of Conduct & FAQ", file: "faq.html",   editor: { preview: false }, fields: [ {label: "Content", name: "body", widget: "raw"} ] }
+
+  # ===================== Persian pages (raw HTML) =====================
+  - name: "pages_fa"
+    label: "Pages (FA)"
+    files:
+      - { name: "home_fa",         label: "خانه",        file: "fa/index.html",         editor: { preview: false }, fields: [ {label: "محتوا", name: "body", widget: "raw"} ] }
+      - { name: "cfp_fa",          label: "فراخوان",     file: "fa/cfp.html",           editor: { preview: false }, fields: [ {label: "محتوا", name: "body", widget: "raw"} ] }
+      - { name: "programme_fa",    label: "برنامه",      file: "fa/programme.html",     editor: { preview: false }, fields: [ {label: "محتوا", name: "body", widget: "raw"} ] }
+      - { name: "speakers_fa",     label: "سخنرانان",    file: "fa/speakers.html",      editor: { preview: false }, fields: [ {label: "محتوا", name: "body", widget: "raw"} ] }
+      - { name: "abstracts_fa",    label: "چکیده‌ها",    file: "fa/abstracts.html",     editor: { preview: false }, fields: [ {label: "محتوا", name: "body", widget: "raw"} ] }
+      - { name: "instructions_fa", label: "دستورالعمل‌ها", file: "fa/instructions.html", editor: { preview: false }, fields: [ {label: "محتوا", name: "body", widget: "raw"} ] }
+      - { name: "faq_fa",          label: "آیین‌نامه و سوالات متداول", file: "fa/faq.html", editor: { preview: false }, fields: [ {label: "محتوا", name: "body", widget: "raw"} ] }
+
+  # ===================== Speakers grid (JSON) =====================
+  - name: "speakers"
+    label: "Speakers (grid)"
+    files:
+      - name: "speakers_data"
+        label: "Speakers JSON"
+        file: "assets/data/speakers.json"
+        editor:
+          preview: false
+        fields:
+          - label: "Items"
+            name: "items"
+            widget: "list"
+            collapsed: true
+            label_singular: "Speaker"
+            summary: "{{fields.order}} · {{fields.role}} · {{fields.name}}"
+            allow_add: true
+            fields:
+              - { label: "Order",            name: "order",           widget: "number", default: 9999, required: false, value_type: "int" }
+              - { label: "Role",             name: "role",            widget: "select", options: ["Keynote", "Contributed"], default: "Contributed" }
+              - { label: "Name",             name: "name",            widget: "string" }
+              - { label: "Name (FA)",        name: "name_fa",         widget: "string", required: false }
+              - { label: "Affiliation",      name: "affiliation",     widget: "string", required: false }
+              - { label: "Affiliation (FA)", name: "affiliation_fa",  widget: "string", required: false }
+              - { label: "Title",            name: "title",           widget: "string", required: false }
+              - { label: "Title (FA)",       name: "title_fa",        widget: "string", required: false }
+              - { label: "Abstract (EN)",    name: "abstract",        widget: "text",   required: false }
+              - { label: "Abstract (FA)",    name: "abstract_fa",     widget: "text",   required: false }
+              - { label: "Authors (EN)",     name: "authors",         widget: "string", required: false }
+              - { label: "Authors (FA)",     name: "authors_fa",      widget: "string", required: false }
+              - { label: "Slug",             name: "slug",            widget: "string", required: false, pattern: [ "^[a-z0-9-]+$", "Use lowercase letters, numbers, and dashes only" ] }
+              - label: "Photo"
+                name: "photo"
+                widget: "image"          # Upload/Choose
+                choose_url: true         # اجازه URL خارجی
+                allow_multiple: false
+                required: false
+                hint: "Upload or choose from Media; or paste a full https:// URL"
+              - { label: "Profile URL",      name: "url",             widget: "string", required: false }
+              - { label: "Show",             name: "show",            widget: "boolean", default: true, required: false }

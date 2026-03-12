@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>سخنرانان – کارگاه چشم‌اندازهای انسان‌ساخت</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <meta name="description" content="فهرست سخنرانان کلیدی و مشارکتی کارگاه چشم‌اندازهای انسان‌ساخت در فلات ایران.">
+</head>
+<body>
+
+  <!-- Hero -->
+  <section class="page-hero hero-bg" style="background-image: url('../assets/headers/header-speakers.jpg');">
+    <div class="hero-mini">
+      <img src="../assets/custom_logo.svg" alt="لوگوی کارگاه چشم‌اندازهای انسان‌ساخت" class="header-logo">
+      <h1 class="hero-title hero-one">درهم‌کنش‌های پویا در فلات ایران</h1>
+      <div class="hero-subtitle">در جست‌وجوی چشم‌اندازهای انسان‌ساخت</div>
+      <p class="date">۲۵–۲۷&nbsp;آذر&nbsp;۱۴۰۴</p>
+      <span class="type-label">کنفرانس آنلاین</span>
+    </div>
+  </section>
+
+  <!-- Nav -->
+  <nav class="main-nav">
+    <div class="nav-container">
+      <div class="nav-brand">چشم‌اندازهای انسان‌ساخت</div>
+      <nav>
+        <ul>
+          <li><a href="index.html">خانه</a></li>
+          <li class="dropdown">
+            <a href="#"><span class="caret">▼</span> کنفرانس</a>
+            <ul class="dropdown-menu">
+              <li><a href="cfp.html">فراخوان</a></li>
+              <li><a href="programme.html">برنامه</a></li>
+              <li><a href="speakers.html" class="active">سخنرانان</a></li>
+              <li><a href="abstracts.html">چکیده‌ها</a></li>
+              <li><a href="register.html">ثبت‌نام</a></li>
+            </ul>
+          </li>
+          <li><a href="instructions.html">دستورالعمل‌ها</a></li>
+          <li><a href="faq.html">آیین‌نامه و سوالات متداول</a></li>
+        </ul>
+      </nav>
+      <div class="lang-toggle">
+        <a href="../speakers.html" hreflang="en" title="English">English</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Content -->
+  <div class="container">
+<header class="page-heading">
+  <h2 class="kicker">سخنرانان</h2>
+</header>
+    <section id="keynoteSection" class="speakers-section">
+      <h2>سخنرانان کلیدی</h2>
+      <div id="keynote-grid" class="cards"></div>
+      <p class="section-placeholder">به‌زودی اعلام خواهد شد.</p>
+    </section>
+
+    <section id="contribSection" class="speakers-section">
+      <h2>سخنرانان مشارکتی</h2>
+      <div id="contrib-grid" class="cards"></div>
+      <p class="section-placeholder">به‌زودی اعلام خواهد شد.</p>
+    </section>
+
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-links">
+      <a href="index.html">خانه</a>
+      <a href="cfp.html">فراخوان</a>
+      <a href="programme.html">برنامه</a>
+      <a href="speakers.html" class="active">سخنرانان</a>
+      <a href="abstracts.html">چکیده‌ها</a>
+      <a href="register.html">ثبت‌نام</a>
+      <a href="instructions.html">دستورالعمل‌ها</a>
+      <a href="faq.html">آیین‌نامه و سوالات متداول</a>
+    </div>
+    <div class="institution-logos">
+      <img src="../assets/logo.png" alt="لوگوی SPP Iranian Highlands" class="footer-logo">
+      <img src="../assets/custom_logo.svg" alt="لوگوی کنفرانس Anthropogenic Landscapes">
+      <img src="../assets/rub.png" alt="لوگوی Ruhr University Bochum">
+      <img src="../assets/bergbau.svg" alt="لوگوی Deutsches Bergbau-Museum">
+    </div>
+  </footer>
+
+  <script>
+  (function(){
+    var keynoteGrid = document.getElementById('keynote-grid');
+    var contribGrid  = document.getElementById('contrib-grid');
+    var secKey = document.getElementById('keynoteSection');
+    var secCon = document.getElementById('contribSection');
+    if (!keynoteGrid || !contribGrid) return;
+
+    var bust = Date.now();
+    var dataURL = '/assets/data/speakers.json?v=' + bust;
+    var placeholderImg = '/placeholder_light_gray_block.png';
+
+    function firstAuthorName(s){
+      if(!s) return '';
+      var str = String(s).trim();
+      var cut = str.split(/[،,]/)[0].trim();
+      cut = cut.split(/\s+(?:و|&|and|und|ve|et)\s+/i)[0].trim();
+      return cut || str;
+    }
+    function initialsFromName(str){
+      var name = firstAuthorName(str);
+      var parts = name.split(/\s+/).filter(Boolean);
+      if(!parts.length) return '';
+      var a = (parts[0]||'')[0] || '';
+      var b = parts.length>1 ? (parts[parts.length-1]||'')[0] : ((parts[0]||'')[1]||'');
+      return (a+b).toUpperCase();
+    }
+    function fixImg(src){
+      if (!src) return placeholderImg;
+      src = String(src).trim();
+      if (/^https?:\/\//i.test(src) || src.startsWith('/')) return src;
+      if (src.startsWith('assets/')) return '/' + src;
+      return src;
+    }
+    function escHTML(s){ return String(s).replace(/[&<>]/g, function(c){return ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]);}); }
+    function escAttr(s){ return String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;'); }
+    function mkSlug(s){
+      return (s || '')
+        .toString()
+        .toLowerCase()
+        .replace(/[^\w\u0600-\u06FF]+/g, '-')
+        .replace(/^-+|-+$/g, '');
+    }
+
+    function buildAbstractLink(item){
+      var slug = (item.slug||'').trim();
+      if(!slug) return '/fa/abstracts.html';
+      // Default: به همان ردیف چکیده در صفحه فارسی
+      var href = '/fa/abstracts.html#' + slug;
+
+      // تلاش برای PDF فارسی، و به‌روزرسانی متن/لینک
+      var pdf = '/assets/abstracts/' + slug + '-fa.pdf';
+      fetch(pdf, {method:'HEAD'}).then(function(r){
+        var btn = document.querySelector('.abstract-cta a[data-slug="'+slug+'"]');
+        if(!btn) return;
+        if(r.ok){
+          btn.href = pdf;
+          btn.textContent = 'دانلود چکیده (PDF)';
+        }else{
+          btn.href = href;
+        }
+      }).catch(function(){
+        var btn = document.querySelector('.abstract-cta a[data-slug="'+slug+'"]');
+        if(btn) btn.href = href;
+      });
+
+      return href;
+    }
+
+    function cardHTML(sp){
+      var isKey = String(sp.role||'').toLowerCase() === 'keynote';
+      var badge = '<span class="badge ' + (isKey ? 'badge--keynote' : 'badge--contrib') + '">' + (isKey ? 'Keynote' : 'Contributed') + '</span>';
+
+      var displayName = firstAuthorName(sp.name_fa || sp.name || '');
+      var imgHTML = sp.photo && sp.photo.trim()
+        ? '<img src="'+escAttr(fixImg(sp.photo))+'" alt="'+escAttr(displayName||'سخنران')+'" loading="lazy">'
+        : '<div class="speaker-avatar">'+initialsFromName(displayName)+'</div>';
+
+      var nameHTML = sp.url
+        ? '<a class="ext" href="'+escAttr(sp.url)+'" target="_blank" rel="noopener">'+escHTML(displayName||'اعلام خواهد شد')+'</a>'
+        : escHTML(displayName || 'اعلام خواهد شد');
+
+      var affTxt = sp.affiliation_fa || sp.affiliation || '';
+      var aff  = affTxt ? '<div class="speaker-affil" dir="auto">'+escHTML(affTxt)+'</div>' : '';
+
+var talkTextRaw = sp.title_fa || sp.title || sp.talk || "";
+var talkText = talkTextRaw
+  .replace(/[\u00A0\u2000-\u200A\u202F\u205F\u3000]/g, ' ') // NBSP/thin spaces → space
+  .replace(/\s+/g, ' ')                                     // چند فاصله → یک فاصله
+  .trim();
+
+var talk = talkText
+  ? '<p class="speaker-talk" dir="auto" title="'+escAttr(talkText)+'" data-full="'+escAttr(talkText)+'">'+escHTML(talkText)+'</p>'
+  : '';
+
+
+      var cta = sp.hasAbsFa
+        ? '<div class="abstract-cta"><a class="btn btn-cta btn-xs" data-slug="'+escAttr(sp.slug)+'" href="'+escAttr(buildAbstractLink(sp))+'">مشاهدهٔ چکیده</a></div>'
+        : '';
+
+      return ''
+        + '<article class="card speaker-card">'
+        +   '<div class="card-image">'+imgHTML+'</div>'
+        +   '<div class="card-body speaker-content">'
+        +     badge
+        +     '<h3 class="name">'+nameHTML+'</h3>'
+        +     aff + talk
+        +     cta
+        +   '</div>'
+        + '</article>';
+    }
+
+    fetch('/assets/data/speakers.json?v=' + Date.now(), { cache: 'no-store' })
+      .then(function(r){ return r.ok ? r.json() : null; })
+      .then(function(data){
+        if (!data) return;
+        var items = Array.isArray(data) ? data : (data.items || []);
+
+        items = items
+          .filter(function(x){ return x && x.show !== false; })
+          .map(function(x){
+            var slug = x.slug || mkSlug(x.name_fa || x.name || '');
+            return {
+              name: x.name || '',
+              name_fa: x.name_fa || '',
+              affiliation: x.affiliation || '',
+              affiliation_fa: x.affiliation_fa || '',
+              photo: x.photo || '',
+              url: x.url || '',
+              role: (x.role || '').trim(),
+              title: x.title || x.talk || '',
+              title_fa: x.title_fa || '',
+              order: (typeof x.order === 'number') ? x.order : 9999,
+              slug: slug,
+              hasAbsFa: !!x.abstract_fa // فقط وقتی چکیدهٔ فارسی داریم
+            };
+          })
+          .sort(function(a,b){
+            return (a.order - b.order) || String(a.name_fa || a.name).localeCompare(b.name_fa || b.name);
+          });
+
+        var keynote = items.filter(function(s){ return String(s.role).toLowerCase() === 'keynote'; });
+        var contrib = items.filter(function(s){ return String(s.role).toLowerCase() !== 'keynote'; });
+
+        keynoteGrid.innerHTML = keynote.map(cardHTML).join('');
+        contribGrid.innerHTML  = contrib.map(cardHTML).join('');
+
+        var phK = secKey.querySelector('.section-placeholder');
+        var phC = secCon.querySelector('.section-placeholder');
+        if (phK) phK.style.display = keynote.length ? 'none' : 'block';
+        if (phC) phC.style.display = contrib.length ? 'none'  : 'block';
+      })
+      .catch(function(e){ console.warn('Speakers load error:', e); });
+  })();
+  </script>
+
+  <script src="/js/footer-logos.js"></script>
+</body>
+</html>

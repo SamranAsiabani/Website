@@ -1,0 +1,177 @@
+{
+  "items": [
+    {
+      "abstract": ".",
+      "name": "Thomas Stöllner",
+      "order": 1,
+      "url": "https://www.archwiss.ruhr-uni-bochum.de/aw/team/stoellnerthomas.html.de",
+      "affiliation": "Ruhr Universität Bochum",
+      "photo": "/assets/uploads/stoellner-thomas-c-helena-grebe.jpg",
+      "role": "Keynote",
+      "abstract_fa": "",
+      "title": "Shaping Each Other: Perspectives on the Interplay Between Humans and Lands in the Premodern Iranian Highlands",
+      "show": true
+    },
+    {
+      "order": 1,
+      "role": "Contributed",
+      "show": true,
+      "name": "Amir Ahmadpour, Nader Alidadi Soleimani",
+      "title": "Settlement Ecology on the Guask-e Chughan Alluvial Fan (Boluk Plain, Southeastern Iran): Sector-Specific Niches and Long-Term Settlement Dynamics",
+      "abstract": ".",
+      "slug": "amir-ahmadpour"
+    },
+    {
+      "order": 2,
+      "role": "Contributed",
+      "show": true,
+      "name": "Hosein Ramzanpour, Elham Ghasidian, Saman H. Guran",
+      "title": "The Palaeolithic Survey in Mehrabanroud Valley, eastern Alborz Mountains, Iran",
+      "abstract": ".",
+      "slug": "hosein-ramzanpour"
+    },
+    {
+      "order": 3,
+      "role": "Contributed",
+      "show": true,
+      "name": "Ramin Yashmi",
+      "title": "Beyond What Survives: Bias-Aware Neolithic Settlement Patterns in the Western Karkheh Region",
+      "abstract": ".",
+      "photo": "/assets/uploads/velem_mazandaran_20250614.jpg",
+      "slug": "ramin-yashmi"
+    },
+    {
+      "order": 5,
+      "role": "Contributed",
+      "show": true,
+      "name": "Assef Noroozi",
+      "title": "Between Algorithm and Landscape: Rethinking Computational Archaeology through Field-Based Reality in the Central-Western Iran",
+      "abstract": ".",
+      "slug": "assef-noroozi",
+      "photo": "/assets/uploads/assef-p4.jpg"
+    },
+    {
+      "order": 6,
+      "role": "Contributed",
+      "show": true,
+      "name": "Zeinab Hadi-Dastjerdi",
+      "title": "Architectural Fortifications of the Bavanat Valley during the Sassanian and Early Islamic Periods",
+      "abstract": ".",
+      "slug": "zeinab-hadi-dastjerdi"
+    },
+    {
+      "order": 8,
+      "role": "Contributed",
+      "show": true,
+      "name": "Angela Noseda, Camille Daujeard, Fabrice Bray, Xavier Gallet, Antoine Zazzo, Fereidoun Biglari, Marjan Mashkour",
+      "title": "Prey-predator interactions in the Zagros mountains : taphonomic study of the large mammal assemblage from the Wezmeh Cave (Late Pleistocene-Holocene)",
+      "abstract": ".",
+      "photo": "/assets/uploads/2022_fiertes_sophie_01_portrait_223_couleur.jpg",
+      "slug": "angela-noseda"
+    },
+    {
+      "order": 7,
+      "role": "Contributed",
+      "show": true,
+      "name": "Nemat Hariri, Nima Nezafati, Judith Thomalsky, Faezeh Barzegar, Mohsen Ranjbaran, and Saman H. Guran",
+      "title": "Lithic Raw Material Procurement and Economic Strategies among the Palaeolithic Occupations in the Kermanshah Plain, West-Central Zagros Mountains of Iran",
+      "abstract": ".",
+      "slug": "nemat-hariri"
+    },
+    {
+      "order": 9,
+      "role": "Contributed",
+      "show": true,
+      "name": "Soheil Salamat",
+      "title": "Dalma in Detail: A Techno-Social Characterization of Dalma Tradition in NW Iran",
+      "abstract": ".",
+      "slug": "soheil-salamat"
+    },
+    {
+      "order": 10,
+      "role": "Contributed",
+      "show": true,
+      "name_fa": "",
+      "title": "Shell Vessel from Susa: Evidence of Ritual and Exchange in the Bronze Age",
+      "abstract": ".",
+      "name": "Parisa Naseri",
+      "slug": "parisa-naseri"
+    },
+    {
+      "order": 11,
+      "role": "Contributed",
+      "show": true,
+      "name": "Faezeh Dadfar",
+      "title": "Anshan at the Crossroads: Transmission of Artistic Ideas across the Iranian Highlands",
+      "abstract": ".",
+      "slug": "faezeh-dadfar"
+    },
+    {
+      "title_fa": "Power, Identity, and Human Landscapes of Highland–Lowland Interactions in the Proto-Elamite Period",
+      "abstract": ".",
+      "name": "Saeed Baghizadeh, Rouhollah Yousefi Zoshk",
+      "slug": "saeed-baghizadeh",
+      "order": 12,
+      "photo": "/assets/uploads/saeed-baghizadeh.jpg",
+      "role": "Contributed",
+      "title": "Power, Identity, and Human Landscapes of Highland–Lowland Interactions in the Proto-Elamite Period",
+      "show": true
+    },
+    {
+      "order": 13,
+      "role": "Contributed",
+      "show": true,
+      "name": "Ali Khayani",
+      "title": "Local Political Strategies and the Development of Administrative and Political Institutions in the Central Zagros (ca. 3300–2500 BCE)",
+      "abstract": ".",
+      "slug": "ali-khayani",
+      "photo": "/assets/uploads/img_7470.jpeg"
+    },
+    {
+      "order": 15,
+      "role": "Contributed",
+      "show": true,
+      "name": "Samran Asiabani, Mohammad Masoumian, Janoscha Kreppner",
+      "abstract": ".",
+      "title": "Mapping Qanat Networks from KH-9 HEXAGON Imagery: A Line-Aware Deep-Learning Workflow for Landscape Archaeology",
+      "slug": "samran-asiabani",
+      "photo": "/assets/uploads/sam.jpg"
+    },
+    {
+      "order": 16,
+      "role": "Contributed",
+      "show": true,
+      "name": "Marzieh Sharbaf",
+      "title": "From Aerial Photographs to Historical Texts: Reconstructing Hydraulic Landscape of the Jarrāhī River Basin and Shādegān Wetland in the Lower Khuzestan Plain",
+      "abstract": ".",
+      "slug": "marzieh-sharbab"
+    },
+    {
+      "order": 17,
+      "role": "Contributed",
+      "show": true,
+      "name": "Giuseppe Labisi, Sarvenaz Parsa, Stefan R. Hauser",
+      "title": "Hydraulic Landscapes and Fire Temples/Chahartaq: the example of Konār Siyāh (Fars, Iran)",
+      "abstract": ".",
+      "slug": "giuseppe-labisi"
+    },
+    {
+      "order": 4,
+      "role": "Contributed",
+      "show": true,
+      "name": "Salah Salimi",
+      "title": "The Ancient Iron Production Landscape in Northwestern Iran",
+      "photo": "/assets/uploads/تصویر-پرسنلی،-حجم-کم.jpg",
+      "slug": "salah-salimi"
+    },
+    {
+      "order": 14,
+      "role": "Contributed",
+      "show": true,
+      "name": "Rasha Elendari",
+      "title": "Rethinking Colonial Narratives at Godin Tepe: New Evidence for an Indigenous Highland Hub in the Late Fourth Millennium BC",
+      "photo": "/assets/uploads/rasha-elendari-photo.png",
+      "slug": "rasha-elendari"
+    }
+  ]
+}
